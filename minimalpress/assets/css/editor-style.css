@@ -1,0 +1,187 @@
+/**
+ * MinimalPress — Gutenberg Editor Styles
+ *
+ * Mirrors front-end typography and spacing for
+ * a faithful WYSIWYG experience inside the block editor.
+ *
+ * @package MinimalPress
+ * @since   1.0
+ */
+
+/* Editor wrapper */
+.editor-styles-wrapper {
+	font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 18px;
+	line-height: 1.8;
+	color: #1C1C1E;
+	background-color: #FAFAF8;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Content area max-width */
+.editor-styles-wrapper .wp-block {
+	max-width: 720px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: 1100px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="full"] {
+	max-width: none;
+}
+
+/* Headings */
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6,
+.editor-styles-wrapper .editor-post-title__input {
+	font-family: 'Lora', Georgia, 'Times New Roman', serif;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: #1C1C1E;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper .editor-post-title__input {
+	font-size: 2.75rem;
+}
+
+.editor-styles-wrapper h2 { font-size: 2.25rem; }
+.editor-styles-wrapper h3 { font-size: 1.75rem; }
+.editor-styles-wrapper h4 { font-size: 1.375rem; }
+.editor-styles-wrapper h5 { font-size: 1.25rem; }
+.editor-styles-wrapper h6 { font-size: 1.125rem; font-weight: 700; }
+
+/* Paragraphs */
+.editor-styles-wrapper p {
+	margin-bottom: 1.5rem;
+	line-height: 1.8;
+}
+
+/* Links */
+.editor-styles-wrapper a {
+	color: #0D9488;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
+/* Lists */
+.editor-styles-wrapper ul,
+.editor-styles-wrapper ol {
+	margin-bottom: 1.5rem;
+	padding-left: 2rem;
+}
+
+.editor-styles-wrapper ul { list-style: disc; }
+.editor-styles-wrapper ol { list-style: decimal; }
+
+.editor-styles-wrapper li {
+	margin-bottom: 0.5rem;
+	line-height: 1.8;
+}
+
+/* Blockquote */
+.editor-styles-wrapper blockquote,
+.editor-styles-wrapper .wp-block-quote {
+	margin: 2rem 0;
+	padding: 1.5rem 2rem;
+	border-left: 4px solid #0D9488;
+	background: rgba(13, 148, 136, 0.08);
+	border-radius: 0 8px 8px 0;
+	font-family: 'Lora', Georgia, serif;
+	font-style: italic;
+	font-size: 1.25rem;
+}
+
+.editor-styles-wrapper blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+/* Code */
+.editor-styles-wrapper code {
+	font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+	font-size: 0.875em;
+	padding: 0.15em 0.4em;
+	background: #F3F4F6;
+	border-radius: 4px;
+	color: #0B7C72;
+}
+
+.editor-styles-wrapper pre,
+.editor-styles-wrapper .wp-block-code {
+	margin: 2rem 0;
+	padding: 1.5rem;
+	background: #1C1C1E;
+	color: #FAFAF8;
+	border-radius: 8px;
+	overflow-x: auto;
+	font-size: 0.875rem;
+}
+
+.editor-styles-wrapper pre code,
+.editor-styles-wrapper .wp-block-code code {
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+/* Image Captions */
+.editor-styles-wrapper figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	color: #6B7280;
+	text-align: center;
+}
+
+/* Separator */
+.editor-styles-wrapper .wp-block-separator:not(.is-style-wide):not(.is-style-dots) {
+	border: none;
+	width: 60px;
+	height: 1px;
+	background: #E8E8E4;
+	margin: 3rem auto;
+}
+
+/* Table */
+.editor-styles-wrapper table {
+	width: 100%;
+	border: 1px solid #E8E8E4;
+	border-collapse: collapse;
+}
+
+.editor-styles-wrapper th,
+.editor-styles-wrapper td {
+	padding: 0.5rem 1rem;
+	border-bottom: 1px solid #E8E8E4;
+	text-align: left;
+}
+
+.editor-styles-wrapper th {
+	font-weight: 600;
+	background: #F0F0EC;
+}
+
+/* Editor Color Classes */
+.editor-styles-wrapper .has-off-white-color { color: #FAFAF8; }
+.editor-styles-wrapper .has-off-white-background-color { background-color: #FAFAF8; }
+.editor-styles-wrapper .has-dark-slate-color { color: #1C1C1E; }
+.editor-styles-wrapper .has-dark-slate-background-color { background-color: #1C1C1E; }
+.editor-styles-wrapper .has-teal-accent-color { color: #0D9488; }
+.editor-styles-wrapper .has-teal-accent-background-color { background-color: #0D9488; }
+.editor-styles-wrapper .has-light-grey-color { color: #E8E8E4; }
+.editor-styles-wrapper .has-light-grey-background-color { background-color: #E8E8E4; }
+.editor-styles-wrapper .has-mid-grey-color { color: #6B7280; }
+.editor-styles-wrapper .has-mid-grey-background-color { background-color: #6B7280; }
+
+/* Font Size Classes */
+.editor-styles-wrapper .has-small-font-size { font-size: 14px; }
+.editor-styles-wrapper .has-normal-font-size { font-size: 18px; }
+.editor-styles-wrapper .has-large-font-size { font-size: 22px; }
+.editor-styles-wrapper .has-huge-font-size { font-size: 28px; }

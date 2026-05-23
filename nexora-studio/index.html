@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexora Studio — Premium digital agency specializing in Web Design, Brand Identity, SEO, and Digital Strategy. Editorial, brutalist, and modern.">
+  <title>Nexora Studio — Digital Agency</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress-bar"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="logo-link">
+        NEXORA<span class="text-accent">.</span>STUDIO
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Dark Mode Toggle -->
+        <button id="dark-mode-btn" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        
+        <!-- Mobile Burger Menu -->
+        <button id="burger-menu-btn" class="burger-btn icon-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle Navigation Menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-container">
+        <!-- Hero Left: Text Content -->
+        <div class="hero-text-content">
+          <div class="tagline-mono reveal">01 / DIGITAL PRODUCTION</div>
+          <h1 class="hero-title reveal">
+            <span class="title-line"><span>WE SHAPE RAW</span></span>
+            <span class="title-line"><span>IDEAS INTO</span></span>
+            <span class="title-line text-accent"><span>MONUMENTAL</span></span>
+            <span class="title-line"><span>DIGITAL CRAFT.</span></span>
+          </h1>
+          <p class="hero-description reveal">
+            A boutique digital studio blending editorial elegance with brutal simplicity. We design and build ultra-premium digital interfaces for clients who value distinct visual character.
+          </p>
+          <div class="hero-cta reveal">
+            <a href="#contact" class="btn btn-primary" id="hero-cta-btn">
+              Let's Collaborate <span class="arrow">→</span>
+            </a>
+            <a href="#portfolio" class="btn btn-secondary">
+              View Work
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Dynamic CSS Abstract Art Graphic -->
+        <div class="hero-visual reveal">
+          <div class="brutalist-art-frame">
+            <div class="grid-overlay"></div>
+            <!-- Rotating abstract composition -->
+            <div class="abstract-shape-wrapper shape-1-wrapper">
+              <div class="abstract-shape shape-1"></div>
+            </div>
+            <div class="abstract-shape-wrapper shape-2-wrapper">
+              <div class="abstract-shape shape-2"></div>
+            </div>
+            <div class="abstract-shape-wrapper shape-3-wrapper">
+              <div class="abstract-shape shape-3"></div>
+            </div>
+            <div class="text-stamp">NEXORA.STUDIO // 2026 // NEXORA.STUDIO // 2026 // </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section-padding border-top">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-number">02 / HOW WE DESIGN</span>
+          <h2 class="section-title">Core Services</h2>
+        </div>
+        
+        <!-- Services Accordion Stack (Horizontal rows, interactive details) -->
+        <div class="services-stack reveal">
+          
+          <!-- Service 1 -->
+          <div class="service-item border-bottom active" data-service="1">
+            <button class="service-header-btn" aria-expanded="true" aria-controls="service-desc-1">
+              <span class="service-index">01</span>
+              <span class="service-name">Web Design &amp; Development</span>
+              <span class="service-icon"><span class="icon-plus"></span></span>
+            </button>
+            <div class="service-body" id="service-desc-1" aria-hidden="false">
+              <div class="service-content-grid">
+                <p class="service-desc">
+                  We build high-performance, responsive interfaces that reflect editorial layouts. Our development process values typographic integrity, performance, and responsive flow. No template lookalikes, just custom digital signatures.
+                </p>
+                <ul class="service-deliverables">
+                  <li>UX/UI Architecture</li>
+                  <li>Responsive Webflow/Framer Builds</li>
+                  <li>Custom Interactive UI Elements</li>
+                  <li>Single-Page Applications</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-item border-bottom" data-service="2">
+            <button class="service-header-btn" aria-expanded="false" aria-controls="service-desc-2">
+              <span class="service-index">02</span>
+              <span class="service-name">Brand Identity System</span>
+              <span class="service-icon"><span class="icon-plus"></span></span>
+            </button>
+            <div class="service-body" id="service-desc-2" aria-hidden="true">
+              <div class="service-content-grid">
+                <p class="service-desc">
+                  We establish modular identity frameworks for modern brands. Our design language integrates typographic rules, distinct color palettes, and guidelines that translate across both analog and screen-first platforms.
+                </p>
+                <ul class="service-deliverables">
+                  <li>Logo &amp; Symbol Design</li>
+                  <li>Branding Guidelines</li>
+                  <li>Typography Systems</li>
+                  <li>Digital Asset Design</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-item border-bottom" data-service="3">
+            <button class="service-header-btn" aria-expanded="false" aria-controls="service-desc-3">
+              <span class="service-index">03</span>
+              <span class="service-name">Search Engine Optimization (SEO)</span>
+              <span class="service-icon"><span class="icon-plus"></span></span>
+            </button>
+            <div class="service-body" id="service-desc-3" aria-hidden="true">
+              <div class="service-content-grid">
+                <p class="service-desc">
+                  Semantic SEO built directly into your design from day one. We engineer HTML hierarchy, enhance site speed, implement schema structures, and construct target architectures that yield sustained visibility.
+                </p>
+                <ul class="service-deliverables">
+                  <li>Keyword Research</li>
+                  <li>Technical SEO Audits</li>
+                  <li>Semantic HTML Restructuring</li>
+                  <li>Performance Optimization</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-item border-bottom" data-service="4">
+            <button class="service-header-btn" aria-expanded="false" aria-controls="service-desc-4">
+              <span class="service-index">04</span>
+              <span class="service-name">Digital Strategy</span>
+              <span class="service-icon"><span class="icon-plus"></span></span>
+            </button>
+            <div class="service-body" id="service-desc-4" aria-hidden="true">
+              <div class="service-content-grid">
+                <p class="service-desc">
+                  We plan product and marketing paths aligned with business metrics. By establishing a clear scope and roadmap, we ensure your digital assets generate attention, conversions, and tangible value.
+                </p>
+                <ul class="service-deliverables">
+                  <li>Competitor Benchmarking</li>
+                  <li>Conversion Funnel Mapping</li>
+                  <li>Launch Execution Planning</li>
+                  <li>Product Positioning</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section-padding border-top">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-number">03 / CURATED ARCHIVE</span>
+          <h2 class="section-title">Case Studies</h2>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="portfolio-filters reveal" id="portfolio-filters" role="group" aria-label="Filter portfolio projects">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="web">Web Design</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+          <button class="filter-btn" data-filter="ui">UI/UX App</button>
+        </div>
+
+        <!-- Masonry Grid Layout -->
+        <div class="portfolio-grid reveal" id="portfolio-grid">
+          
+          <!-- Project 1 (Branding) -->
+          <article class="portfolio-card card-large" data-category="branding" id="proj-1">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-1">
+                  <div class="card-stamp">AETHER</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">01/06</span>
+                  <span class="card-tag">BRANDING</span>
+                </div>
+                <h3 class="card-title">Aether Rebrand</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 (Web) -->
+          <article class="portfolio-card card-medium" data-category="web" id="proj-2">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-2">
+                  <div class="card-stamp">JOURNAL</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">02/06</span>
+                  <span class="card-tag">WEB DESIGN</span>
+                </div>
+                <h3 class="card-title">Kinetic Journal</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 (UI) -->
+          <article class="portfolio-card card-small" data-category="ui" id="proj-3">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-3">
+                  <div class="card-stamp">CHRONOS</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">03/06</span>
+                  <span class="card-tag">UI/UX APP</span>
+                </div>
+                <h3 class="card-title">Chronos Time App</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 (Web) -->
+          <article class="portfolio-card card-small" data-category="web" id="proj-4">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-4">
+                  <div class="card-stamp">LUMEN</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">04/06</span>
+                  <span class="card-tag">WEB DESIGN</span>
+                </div>
+                <h3 class="card-title">Lumen Archive</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 (UI) -->
+          <article class="portfolio-card card-large" data-category="ui" id="proj-5">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-5">
+                  <div class="card-stamp">NEXUS</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">05/06</span>
+                  <span class="card-tag">UI/UX APP</span>
+                </div>
+                <h3 class="card-title">Nexus System</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6 (Branding) -->
+          <article class="portfolio-card card-medium" data-category="branding" id="proj-6">
+            <div class="card-inner">
+              <div class="card-image-wrapper">
+                <div class="brutalist-card-graphic bg-gradient-6">
+                  <div class="card-stamp">SOLSTICE</div>
+                </div>
+              </div>
+              <div class="card-details">
+                <div class="card-meta">
+                  <span class="card-index">06/06</span>
+                  <span class="card-tag">BRANDING</span>
+                </div>
+                <h3 class="card-title">Solstice Studios</h3>
+                <span class="card-link-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Modal (Accessibility Focus Locked) -->
+    <div id="case-study-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+      <div class="modal-container">
+        <!-- Close Button -->
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close case study details">
+          <span class="close-icon-line"></span>
+          <span class="close-icon-line"></span>
+        </button>
+        
+        <!-- Modal Content Container -->
+        <div class="modal-scroll-content" id="modal-content">
+          <!-- Dynamic details injected by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Clients Marquee Section (Pure CSS) -->
+    <section class="clients border-top border-bottom">
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marquee-track">
+          <!-- Slide 1 (8 Logos) -->
+          <div class="marquee-slide">
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Kinetic logo">
+              <path d="M10 5v30M10 20l15-15M10 20l15 15" stroke-width="3" stroke-linecap="round"/>
+              <text x="35" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">KINETIC</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Aether logo">
+              <polygon points="20,5 35,35 5,35" stroke-width="2.5"/>
+              <line x1="12" y1="24" x2="28" y2="24" stroke-width="2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">AETHER</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Vortex logo">
+              <circle cx="20" cy="20" r="12" stroke-dasharray="8 4" stroke-width="2.5"/>
+              <circle cx="20" cy="20" r="6" stroke-width="2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.15em" fill="currentColor">VORTEX</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 140 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Apex logo">
+              <path d="M5 32L20 8l15 24" stroke-width="3" stroke-linejoin="miter"/>
+              <path d="M13 22h14" stroke-width="1.5"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.2em" fill="currentColor">APEX</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Elevate logo">
+              <rect x="5" y="5" width="26" height="26" stroke-width="2"/>
+              <path d="M11 25l14-14M16 11h9v9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="42" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.08em" fill="currentColor">ELEVATE</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Nexus logo">
+              <rect x="6" y="10" width="18" height="18" stroke-width="2"/>
+              <rect x="14" y="18" width="18" height="18" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">NEXUS</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Stylus logo">
+              <path d="M8 32L30 10l-2-2-22 22z" stroke-width="2"/>
+              <line x1="22" y1="18" x2="28" y2="12" stroke-width="1.5"/>
+              <text x="42" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.12em" fill="currentColor">STYLUS</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 130 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Epic logo">
+              <circle cx="15" cy="20" r="10" fill="currentColor"/>
+              <circle cx="15" cy="20" r="5" fill="var(--accent-color)"/>
+              <text x="35" y="26" font-family="var(--font-body)" font-size="18" font-weight="800" letter-spacing="0.05em" fill="currentColor">EPIC</text>
+            </svg>
+          </div>
+          <!-- Slide 2 (Duplicate for Seamless Loop) -->
+          <div class="marquee-slide">
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Kinetic logo">
+              <path d="M10 5v30M10 20l15-15M10 20l15 15" stroke-width="3" stroke-linecap="round"/>
+              <text x="35" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">KINETIC</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Aether logo">
+              <polygon points="20,5 35,35 5,35" stroke-width="2.5"/>
+              <line x1="12" y1="24" x2="28" y2="24" stroke-width="2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">AETHER</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Vortex logo">
+              <circle cx="20" cy="20" r="12" stroke-dasharray="8 4" stroke-width="2.5"/>
+              <circle cx="20" cy="20" r="6" stroke-width="2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.15em" fill="currentColor">VORTEX</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 140 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Apex logo">
+              <path d="M5 32L20 8l15 24" stroke-width="3" stroke-linejoin="miter"/>
+              <path d="M13 22h14" stroke-width="1.5"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.2em" fill="currentColor">APEX</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 160 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Elevate logo">
+              <rect x="5" y="5" width="26" height="26" stroke-width="2"/>
+              <path d="M11 25l14-14M16 11h9v9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="42" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.08em" fill="currentColor">ELEVATE</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Nexus logo">
+              <rect x="6" y="10" width="18" height="18" stroke-width="2"/>
+              <rect x="14" y="18" width="18" height="18" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="45" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.1em" fill="currentColor">NEXUS</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 150 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Stylus logo">
+              <path d="M8 32L30 10l-2-2-22 22z" stroke-width="2"/>
+              <line x1="22" y1="18" x2="28" y2="12" stroke-width="1.5"/>
+              <text x="42" y="26" font-family="var(--font-body)" font-size="16" font-weight="700" letter-spacing="0.12em" fill="currentColor">STYLUS</text>
+            </svg>
+            <svg class="client-logo-svg" viewBox="0 0 130 40" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Epic logo">
+              <circle cx="15" cy="20" r="10" fill="currentColor"/>
+              <circle cx="15" cy="20" r="5" fill="var(--accent-color)"/>
+              <text x="35" y="26" font-family="var(--font-body)" font-size="18" font-weight="800" letter-spacing="0.05em" fill="currentColor">EPIC</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section-padding">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <span class="section-number">04 / VOICES &amp; PROOF</span>
+          <h2 class="section-title">Client Perspectives</h2>
+        </div>
+
+        <div class="testimonial-slider-wrapper reveal" id="testimonial-slider-wrapper">
+          <!-- Slider Display Area -->
+          <div class="testimonials-slider">
+            
+            <!-- Slide 1 -->
+            <div class="testimonial-slide active" data-index="0" role="group" aria-label="Testimonial 1 of 3">
+              <blockquote class="pullquote">
+                “Nexora Studio completely reimagined our digital footprint. Their uncompromising dedication to typographic detail and brutalist structure resulted in a 40% surge in user engagement. Highly recommended for visionary projects.”
+              </blockquote>
+              <cite class="testimonial-author">
+                <span class="author-name">Marcus Sterling</span>
+                <span class="author-role">Director of Product at KINETIC</span>
+              </cite>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide" data-index="1" role="group" aria-label="Testimonial 2 of 3">
+              <blockquote class="pullquote">
+                “Building a brand identity is easy; building an iconic system is where Nexora Studio succeeds. They challenged our preconceptions and delivered a design system that scales across all dimensions.”
+              </blockquote>
+              <cite class="testimonial-author">
+                <span class="author-name">Clara Vance</span>
+                <span class="author-role">Founder of AETHER SYSTEMS</span>
+              </cite>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide" data-index="2" role="group" aria-label="Testimonial 3 of 3">
+              <blockquote class="pullquote">
+                “Technical expertise meets clean editorial layout. Nexora’s SEO re-engineering and performance focus doubled our inbound pipelines within months. An absolute asset to our growth strategy.”
+              </blockquote>
+              <cite class="testimonial-author">
+                <span class="author-name">Liam Novak</span>
+                <span class="author-role">VP Growth at VORTEX GLOBAL</span>
+              </cite>
+            </div>
+
+          </div>
+
+          <!-- Dot Navigation -->
+          <div class="testimonial-dots" id="testimonial-dots" role="group" aria-label="Testimonial slide selector">
+            <button class="dot-btn active" data-slide="0" aria-label="Go to testimonial 1" aria-current="true"></button>
+            <button class="dot-btn" data-slide="1" aria-label="Go to testimonial 2"></button>
+            <button class="dot-btn" data-slide="2" aria-label="Go to testimonial 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section-padding border-top">
+      <div class="section-container">
+        <div class="contact-grid">
+          <!-- Contact Info Left -->
+          <div class="contact-info reveal">
+            <span class="section-number">05 / TALK TO US</span>
+            <h2 class="section-title">Let's Design<br>The Future.</h2>
+            
+            <div class="info-blocks">
+              <div class="info-block">
+                <span class="info-label">PROJECT INQUIRIES</span>
+                <a href="mailto:collab@nexora.studio" class="info-value hover-line">collab@nexora.studio</a>
+              </div>
+              <div class="info-block">
+                <span class="info-label">VISIT OUR ATELIER</span>
+                <address class="info-value">
+                  Karl-Liebknecht-Str. 29<br>
+                  10178 Berlin, Germany
+                </address>
+              </div>
+              <div class="info-block">
+                <span class="info-label">PHONE CONNECT</span>
+                <a href="tel:+49301234567" class="info-value hover-line">+49 30 123 4567</a>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link">Behance</a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link">Dribbble</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            </div>
+          </div>
+
+          <!-- Contact Form Right -->
+          <div class="contact-form-container reveal">
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="user-name" class="form-label">YOUR NAME *</label>
+                <input type="text" id="user-name" name="name" class="form-input" placeholder="e.g. Johannes Müller" required aria-describedby="error-name">
+                <span class="error-message" id="error-name" aria-live="polite">Name is required</span>
+              </div>
+
+              <div class="form-group">
+                <label for="user-email" class="form-label">EMAIL ADDRESS *</label>
+                <input type="email" id="user-email" name="email" class="form-input" placeholder="e.g. johannes@agency.com" required aria-describedby="error-email">
+                <span class="error-message" id="error-email" aria-live="polite">Enter a valid email address</span>
+              </div>
+
+              <div class="form-group">
+                <label for="project-budget" class="form-label">ESTIMATED BUDGET</label>
+                <div class="select-wrapper">
+                  <select id="project-budget" name="budget" class="form-input form-select">
+                    <option value="" disabled selected>Select a range...</option>
+                    <option value="under-10k">&lt; €10,000</option>
+                    <option value="10k-25k">€10,000 – €25,000</option>
+                    <option value="25k-50k">€25,000 – €50,000</option>
+                    <option value="50k-plus">€50,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="user-message" class="form-label">PROJECT DESCRIPTION *</label>
+                <textarea id="user-message" name="message" class="form-input form-textarea" placeholder="Tell us about your objectives, requirements, and timing..." required minlength="10" aria-describedby="error-message"></textarea>
+                <span class="error-message" id="error-message" aria-live="polite">Message must be at least 10 characters long</span>
+              </div>
+
+              <!-- General form status notifications -->
+              <div id="form-status-alert" class="form-status-alert" role="alert"></div>
+
+              <button type="submit" id="form-submit-btn" class="btn btn-primary btn-submit">
+                Send Project Request <span class="arrow">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer border-top">
+    <div class="footer-container">
+      <span class="footer-copy">&copy; 2026 NEXORA STUDIO. ALL RIGHTS RESERVED.</span>
+      <div class="footer-links">
+        <a href="#hero" class="footer-link hover-line">BACK TO TOP ↑</a>
+        <a href="#" class="footer-link hover-line">PRIVACY POLICY</a>
+        <a href="#" class="footer-link hover-line">TERMS OF SALE</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

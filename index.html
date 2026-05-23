@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template Studio — Premium Web Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.07);
+    --accent: #C8F135;
+    --accent-dim: rgba(200,241,53,0.12);
+    --text: #f0ede8;
+    --muted: rgba(240,237,232,0.45);
+    --dimmer: rgba(240,237,232,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.25s, height 0.25s, background 0.25s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,241,53,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease-out, top 0.12s ease-out, width 0.25s, height 0.25s;
+  }
+  body:has(a:hover) #cursor,
+  body:has(.card:hover) #cursor { width: 20px; height: 20px; background: var(--accent); }
+  body:has(a:hover) #cursor-ring,
+  body:has(.card:hover) #cursor-ring { width: 60px; height: 60px; border-color: rgba(200,241,53,0.25); }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s, padding 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+    padding-top: 16px; padding-bottom: 16px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-contact {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .nav-contact a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-accent-blob {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,241,53,0.07) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s forwards 0.2s;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s forwards 0.35s;
+  }
+  .hero-title em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 48px;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s forwards 0.6s;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 48px;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--dimmer);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    animation: fadeUp 1s forwards 1s, float 3s ease-in-out infinite 2s;
+    opacity: 0;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  /* Marquee strip */
+  .marquee-strip {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    background: var(--bg2);
+  }
+  .marquee-inner {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 24px;
+    padding: 0 40px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Section */
+  section { padding: 120px 48px; }
+  .section-label {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 64px;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* Template cards */
+  .templates-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 48px;
+    padding: 40px 48px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .card.visible {
+    animation: fadeUp 0.7s forwards;
+  }
+  .card:hover {
+    background: var(--bg3);
+    border-color: rgba(200,241,53,0.25);
+    transform: translateX(6px);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+  .card:hover::before { transform: scaleY(1); }
+  .card-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--border);
+    line-height: 1;
+    transition: color 0.3s;
+    user-select: none;
+  }
+  .card:hover .card-number { color: rgba(200,241,53,0.15); }
+  .card-content { flex: 1; }
+  .card-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .card:hover .tag { border-color: rgba(200,241,53,0.3); color: var(--accent); }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 560px;
+  }
+  .card-features {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .feat {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    color: var(--dimmer);
+  }
+  .feat::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+  .card-cta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    flex-shrink: 0;
+  }
+  .cta-arrow {
+    width: 52px; height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .card:hover .cta-arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(45deg);
+  }
+  .cta-arrow svg { width: 18px; height: 18px; }
+  .cta-arrow svg path { stroke: var(--muted); transition: stroke 0.3s; }
+  .card:hover .cta-arrow svg path { stroke: #080808; }
+  .card-type-badge {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dimmer);
+  }
+
+  /* Color accent per card */
+  .card[data-color="saas"] .card-number { color: rgba(99,102,241,0.15); }
+  .card[data-color="saas"]:hover .card-number { color: rgba(99,102,241,0.25); }
+  .card[data-color="saas"]:hover { border-color: rgba(99,102,241,0.3); }
+  .card[data-color="saas"]::before { background: #6366F1; }
+  .card[data-color="saas"]:hover .tag { border-color: rgba(99,102,241,0.35); color: #818cf8; }
+  .card[data-color="saas"]:hover .cta-arrow { background: #6366F1; border-color: #6366F1; }
+  .card[data-color="saas"]:hover .cta-arrow svg path { stroke: #fff; }
+
+  .card[data-color="agency"] .card-number { color: rgba(230,57,70,0.12); }
+  .card[data-color="agency"]:hover .card-number { color: rgba(230,57,70,0.22); }
+  .card[data-color="agency"]:hover { border-color: rgba(230,57,70,0.25); }
+  .card[data-color="agency"]::before { background: #E63946; }
+  .card[data-color="agency"]:hover .tag { border-color: rgba(230,57,70,0.35); color: #f87171; }
+  .card[data-color="agency"]:hover .cta-arrow { background: #E63946; border-color: #E63946; }
+  .card[data-color="agency"]:hover .cta-arrow svg path { stroke: #fff; }
+
+  .card[data-color="dashboard"] .card-number { color: rgba(20,184,166,0.12); }
+  .card[data-color="dashboard"]:hover .card-number { color: rgba(20,184,166,0.22); }
+  .card[data-color="dashboard"]:hover { border-color: rgba(20,184,166,0.25); }
+  .card[data-color="dashboard"]::before { background: #14B8A6; }
+  .card[data-color="dashboard"]:hover .tag { border-color: rgba(20,184,166,0.35); color: #5eead4; }
+  .card[data-color="dashboard"]:hover .cta-arrow { background: #14B8A6; border-color: #14B8A6; }
+  .card[data-color="dashboard"]:hover .cta-arrow svg path { stroke: #fff; }
+
+  .card[data-color="ecom"] .card-number { color: rgba(184,150,46,0.12); }
+  .card[data-color="ecom"]:hover .card-number { color: rgba(184,150,46,0.22); }
+  .card[data-color="ecom"]:hover { border-color: rgba(184,150,46,0.3); }
+  .card[data-color="ecom"]::before { background: #B8962E; }
+  .card[data-color="ecom"]:hover .tag { border-color: rgba(184,150,46,0.35); color: #fbbf24; }
+  .card[data-color="ecom"]:hover .cta-arrow { background: #B8962E; border-color: #B8962E; }
+  .card[data-color="ecom"]:hover .cta-arrow svg path { stroke: #fff; }
+
+  /* About strip */
+  .about-strip {
+    padding: 80px 48px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .about-title em { font-style: italic; color: var(--accent); }
+  .about-right p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .contact-line {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .contact-line a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(200,241,53,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .contact-line a:hover { border-color: var(--accent); }
+
+  /* Features grid */
+  .features-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .feat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+  .feat-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feat-icon svg { width: 20px; height: 20px; }
+  .feat-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .feat-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* Footer */
+  footer {
+    padding: 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--dimmer);
+    letter-spacing: 0.06em;
+  }
+  .footer-email {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-email a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { padding: 0 24px 60px; }
+    section { padding: 80px 24px; }
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 28px 24px;
+    }
+    .card-number { font-size: 40px; display: none; }
+    .card-cta { flex-direction: row; align-items: center; }
+    .features-row { grid-template-columns: 1fr 1fr; }
+    .about-strip { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+    .hero-stats { gap: 28px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    body { cursor: auto; }
+    #cursor, #cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Template<span>.</span>Studio</a>
+  <div class="nav-contact">
+    For licensing &amp; inquiries — <a href="mailto:ba3101850@gmail.com">ba3101850@gmail.com</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-accent-blob"></div>
+  <p class="hero-eyebrow">Premium Web Templates · 2026</p>
+  <h1 class="hero-title">
+    Crafted<br>
+    for the <em>web</em>
+  </h1>
+  <div class="hero-sub-row">
+    <p class="hero-desc">
+      Five production-ready templates built with clean HTML, CSS &amp; JavaScript.
+      Fully responsive, accessible, and designed to sell.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <p class="stat-num">5</p>
+        <p class="stat-label">Templates</p>
+      </div>
+      <div class="stat-item">
+        <p class="stat-num">100%</p>
+        <p class="stat-label">Vanilla JS</p>
+      </div>
+      <div class="stat-item">
+        <p class="stat-num">5★</p>
+        <p class="stat-label">Code Quality</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <!-- Duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>HTML5 Semantic Structure</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fully Responsive</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CSS Custom Properties</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dark Mode Ready</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>WCAG Accessible</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zero Dependencies</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>W3C Validated</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Commercial License</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>HTML5 Semantic Structure</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fully Responsive</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CSS Custom Properties</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dark Mode Ready</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>WCAG Accessible</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zero Dependencies</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>W3C Validated</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Commercial License</span>
+  </div>
+</div>
+
+<!-- Templates Section -->
+<section id="templates">
+  <div class="section-label">Selected works · 01</div>
+
+  <div class="templates-grid">
+
+    <!-- 1. SaaS -->
+    <a href="./flowai-landing/index.html" class="card" data-color="saas" data-delay="0">
+      <div class="card-number">01</div>
+      <div class="card-content">
+        <div class="card-tags">
+          <span class="tag">SaaS</span>
+          <span class="tag">Landing Page</span>
+          <span class="tag">AI Tool</span>
+        </div>
+        <h2 class="card-title">FlowAI — SaaS Landing Page</h2>
+        <p class="card-desc">A startup-grade landing page for an AI productivity tool. Features hero section, pricing plans, FAQ accordion, testimonials slider, and newsletter capture with smooth scroll animations.</p>
+        <div class="card-features">
+          <span class="feat">Sticky navbar</span>
+          <span class="feat">Pricing cards</span>
+          <span class="feat">FAQ accordion</span>
+          <span class="feat">Dark gradient theme</span>
+        </div>
+      </div>
+      <div class="card-cta">
+        <div class="cta-arrow">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.75M14.25 3.75V11.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="card-type-badge">HTML · CSS · JS</span>
+      </div>
+    </a>
+
+    <!-- 2. Agency -->
+    <a href="./nexora-studio/index.html" class="card" data-color="agency" data-delay="100">
+      <div class="card-number">02</div>
+      <div class="card-content">
+        <div class="card-tags">
+          <span class="tag">Agency</span>
+          <span class="tag">Portfolio</span>
+          <span class="tag">Studio</span>
+        </div>
+        <h2 class="card-title">Nexora Studio — Agency Website</h2>
+        <p class="card-desc">A bold editorial agency website with filterable portfolio grid, case study modal, client testimonials carousel, and a fully validated contact form with dark mode toggle.</p>
+        <div class="card-features">
+          <span class="feat">Portfolio filter</span>
+          <span class="feat">Modal popups</span>
+          <span class="feat">Dark mode</span>
+          <span class="feat">Form validation</span>
+        </div>
+      </div>
+      <div class="card-cta">
+        <div class="cta-arrow">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.75M14.25 3.75V11.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="card-type-badge">HTML · CSS · JS</span>
+      </div>
+    </a>
+
+    <!-- 3. Dashboard -->
+    <a href="./insightpanel-dashboard/index.html" class="card" data-color="dashboard" data-delay="200">
+      <div class="card-number">03</div>
+      <div class="card-content">
+        <div class="card-tags">
+          <span class="tag">Dashboard</span>
+          <span class="tag">Admin UI</span>
+          <span class="tag">Analytics</span>
+        </div>
+        <h2 class="card-title">InsightPanel — Admin Dashboard</h2>
+        <p class="card-desc">A multi-page analytics dashboard with Chart.js visualisations, collapsible sidebar, KPI cards, sortable data tables, and a full settings page with light/dark mode persistence.</p>
+        <div class="card-features">
+          <span class="feat">Chart.js graphs</span>
+          <span class="feat">Collapsible sidebar</span>
+          <span class="feat">3 pages</span>
+          <span class="feat">localStorage theme</span>
+        </div>
+      </div>
+      <div class="card-cta">
+        <div class="cta-arrow">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.75M14.25 3.75V11.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="card-type-badge">HTML · CSS · JS</span>
+      </div>
+    </a>
+
+    <!-- 4. E-commerce -->
+    <a href="./novashop/index.html" class="card" data-color="ecom" data-delay="300">
+      <div class="card-number">04</div>
+      <div class="card-content">
+        <div class="card-tags">
+          <span class="tag">E-commerce</span>
+          <span class="tag">Fashion</span>
+          <span class="tag">Store</span>
+        </div>
+        <h2 class="card-title">NovaShop — E-commerce Template</h2>
+        <p class="card-desc">A luxury fashion store template with JS cart system, product quick-view modal, category filtering, countdown timer, and cart sidebar with localStorage persistence.</p>
+        <div class="card-features">
+          <span class="feat">Cart sidebar</span>
+          <span class="feat">Quick-view modal</span>
+          <span class="feat">Product filter</span>
+          <span class="feat">Countdown timer</span>
+        </div>
+      </div>
+      <div class="card-cta">
+        <div class="cta-arrow">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.75M14.25 3.75V11.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="card-type-badge">HTML · CSS · JS</span>
+      </div>
+    </a>
+
+    <!-- 5. WordPress -->
+    <a href="https://minimalpress.lovestoblog.com/wp/?i=1" class="card" data-delay="400">
+      <div class="card-number">05</div>
+      <div class="card-content">
+        <div class="card-tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">Blog</span>
+          <span class="tag">Theme</span>
+        </div>
+        <h2 class="card-title">MinimalPress — WordPress Theme</h2>
+        <p class="card-desc">A typography-first WordPress blog theme with full Gutenberg compatibility, sidebar widgets, featured images, author bio box, comments template, and custom theme settings.</p>
+        <div class="card-features">
+          <span class="feat">Gutenberg ready</span>
+          <span class="feat">Widget areas</span>
+          <span class="feat">Author bio</span>
+          <span class="feat">i18n ready</span>
+        </div>
+      </div>
+      <div class="card-cta">
+        <div class="cta-arrow">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.75 14.25L14.25 3.75M14.25 3.75H6.75M14.25 3.75V11.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="card-type-badge">PHP · CSS · JS</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- About + Features Strip -->
+<div class="about-strip">
+  <div class="about-left">
+    <h2 class="about-title">Built with<br>precision.<br><em>Sold with purpose.</em></h2>
+  </div>
+  <div class="about-right">
+    <p>Every template in this collection is hand-coded using semantic HTML5, modern CSS with custom property systems, and dependency-free vanilla JavaScript. No frameworks. No bloat.</p>
+    <p>Designed to be immediately usable by buyers — real copy, real layouts, real interactions. Not a concept. A product.</p>
+    <div class="contact-line">
+      Contact &amp; licensing —
+      <a href="mailto:ba3101850@gmail.com">ba3101850@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- What's inside section -->
+<section>
+  <div class="section-label">What's inside · 02</div>
+  <div class="features-row">
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 10h10M5 6h10M5 14h6" stroke="#C8F135" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="feat-title">Clean code structure</p>
+      <p class="feat-desc">Organized files, BEM naming, CSS variables, and thorough comments throughout every file.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="7" height="12" rx="1" stroke="#C8F135" stroke-width="1.5"/>
+          <rect x="11" y="7" width="7" height="9" rx="1" stroke="#C8F135" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="feat-title">Fully responsive</p>
+      <p class="feat-desc">Mobile-first layouts tested at 320px, 768px, 1024px, and 1440px breakpoints.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="7" stroke="#C8F135" stroke-width="1.5"/>
+          <path d="M10 6v4l3 2" stroke="#C8F135" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="feat-title">Smooth animations</p>
+      <p class="feat-desc">IntersectionObserver scroll reveals, CSS transitions, and micro-interaction hover states.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 10a6 6 0 1012 0A6 6 0 004 10zM10 7v3l2 2" stroke="#C8F135" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="feat-title">Accessible by default</p>
+      <p class="feat-desc">ARIA labels, focus management, keyboard navigation, and WCAG-compliant contrast ratios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Template<span>.</span>Studio</div>
+  <div class="footer-copy">© 2026 · All templates for commercial use</div>
+  <div class="footer-email">
+    For Creative Market enquiries — <a href="mailto:ba3101850@gmail.com">ba3101850@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  /* Custom cursor */
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+
+  /* Navbar scroll state */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Scroll reveal for cards */
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0);
+        setTimeout(() => {
+          entry.target.style.animationDelay = '0ms';
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => observer.observe(c));
+
+  /* Scroll reveal for feat-cards */
+  const featCards = document.querySelectorAll('.feat-card');
+  const featObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '0';
+        entry.target.style.transform = 'translateY(20px)';
+        entry.target.style.transition = `opacity 0.6s ${i * 80}ms, transform 0.6s ${i * 80}ms`;
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, 50);
+        featObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  featCards.forEach(c => featObserver.observe(c));
+</script>
+</body>
+</html>

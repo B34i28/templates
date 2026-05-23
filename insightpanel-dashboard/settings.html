@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightPanel - Settings</title>
+  
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar Component -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="activity" style="width: 18px; height: 18px;"></i>
+        </div>
+        <div class="logo-text">Insight<span>Panel</span></div>
+      </div>
+      <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+        <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-section-title">Overview</span>
+      <a href="index.html" class="nav-link">
+        <i data-lucide="layout-dashboard"></i>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="analytics.html" class="nav-link">
+        <i data-lucide="bar-chart-3"></i>
+        <span class="nav-label">Analytics</span>
+      </a>
+
+      <span class="nav-section-title">Management</span>
+      <a href="#" class="nav-link">
+        <i data-lucide="shopping-cart"></i>
+        <span class="nav-label">Orders</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i data-lucide="users"></i>
+        <span class="nav-label">Customers</span>
+      </a>
+      <a href="#" class="nav-link">
+        <i data-lucide="package"></i>
+        <span class="nav-label">Products</span>
+      </a>
+
+      <span class="nav-section-title">Preferences</span>
+      <a href="settings.html" class="nav-link active">
+        <i data-lucide="settings"></i>
+        <span class="nav-label">Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop" alt="Avatar" class="sidebar-user-avatar">
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name">Alex Johnson</span>
+        <span class="sidebar-user-role">Administrator</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-panel">
+    
+    <!-- Header Navbar Component -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <button class="mobile-menu-toggle" aria-label="Toggle Drawer">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="search-container" style="display: none;">
+          <!-- Hidden search bar on settings page for clean form focus -->
+        </div>
+      </div>
+      
+      <div class="navbar-right">
+        <!-- Quick Theme Toggle -->
+        <button class="nav-icon-btn" id="navbar-theme-toggle" aria-label="Switch Theme">
+          <i data-lucide="moon"></i>
+        </button>
+
+        <!-- Notifications Bell -->
+        <div style="position: relative;">
+          <button class="nav-icon-btn" data-dropdown-trigger="notifications-menu" aria-label="Open Notifications">
+            <i data-lucide="bell"></i>
+            <span class="nav-icon-badge"></span>
+          </button>
+          
+          <div class="dropdown-menu notifications-dropdown" id="notifications-menu">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">Notifications</span>
+              <div class="dropdown-header-subtitle">You have 3 unread updates</div>
+            </div>
+            
+            <div class="notification-list">
+              <a href="#" class="notification-item unread">
+                <div class="notification-icon-wrapper success">
+                  <i data-lucide="shopping-bag" style="width: 16px; height: 16px;"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-text">New order received from <strong>Sarah Jenkins</strong></div>
+                  <span class="notification-time">5 mins ago</span>
+                </div>
+              </a>
+              <a href="#" class="notification-item unread">
+                <div class="notification-icon-wrapper info">
+                  <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-text">New customer registered: <strong>Robert Wilson</strong></div>
+                  <span class="notification-time">1 hour ago</span>
+                </div>
+              </a>
+              <a href="#" class="notification-item unread">
+                <div class="notification-icon-wrapper danger">
+                  <i data-lucide="alert-circle" style="width: 16px; height: 16px;"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-text">Server memory utilization high (<strong>89%</strong>)</div>
+                  <span class="notification-time">4 hours ago</span>
+                </div>
+              </a>
+              <a href="#" class="notification-item">
+                <div class="notification-icon-wrapper warning">
+                  <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i>
+                </div>
+                <div class="notification-content">
+                  <div class="notification-text">Payout of <strong>$14,250</strong> scheduled for tomorrow</div>
+                  <span class="notification-time">Yesterday</span>
+                </div>
+              </a>
+            </div>
+            <a href="#" class="dropdown-footer-link">View all alerts</a>
+          </div>
+        </div>
+
+        <!-- Profile Avatar Dropdown -->
+        <div class="profile-dropdown-container">
+          <button class="profile-trigger-btn" data-dropdown-trigger="profile-menu" aria-label="User Menu">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop" alt="Alex Profile" class="profile-trigger-avatar">
+            <span class="profile-trigger-name">Alex Johnson</span>
+            <i data-lucide="chevron-down" style="width: 14px; height: 14px; color: var(--text-secondary);"></i>
+          </button>
+          
+          <div class="dropdown-menu" id="profile-menu">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">Alex Johnson</span>
+              <div class="dropdown-header-subtitle">alex.j@insightpanel.com</div>
+            </div>
+            <a href="settings.html" class="dropdown-item">
+              <i data-lucide="user"></i>
+              My Profile
+            </a>
+            <a href="settings.html" class="dropdown-item">
+              <i data-lucide="settings"></i>
+              System Settings
+            </a>
+            <a href="#" class="dropdown-item">
+              <i data-lucide="help-circle"></i>
+              Support Hub
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" style="color: var(--danger);" onclick="alert('Logged out mockup successfully.')">
+              <i data-lucide="log-out" style="color: var(--danger);"></i>
+              Sign Out
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-wrapper">
+      
+      <!-- Content Top Header -->
+      <div class="content-header">
+        <div class="content-title-section">
+          <h1 class="content-title">System Settings</h1>
+          <p class="content-subtitle">Customize application layout, account details and user preferences.</p>
+        </div>
+      </div>
+
+      <!-- Settings Layout Container -->
+      <div class="settings-section">
+        
+        <!-- 1. Profile Settings Form Card -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Profile Settings</h2>
+              <span class="card-subtitle-text">Update account metadata and contact information</span>
+            </div>
+          </div>
+          
+          <form id="profile-settings-form">
+            <!-- Mock Avatar Upload -->
+            <div class="avatar-upload-container">
+              <div class="avatar-preview-wrapper">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&auto=format&fit=crop" alt="Avatar upload preview" class="avatar-preview-img" id="avatar-preview-img">
+              </div>
+              <div class="avatar-upload-actions">
+                <input type="file" id="avatar-file-input" style="display: none;" accept="image/*">
+                <button type="button" class="btn btn-secondary" id="avatar-upload-btn">
+                  <i data-lucide="upload-cloud"></i>
+                  Upload Photo
+                </button>
+                <span class="avatar-upload-info">Supported files: JPG, PNG, GIF. Max size 2MB.</span>
+              </div>
+            </div>
+
+            <!-- Form inputs grid -->
+            <div class="form-grid" style="margin-top: 16px;">
+              <div class="form-group">
+                <label for="profile-name" class="form-label">Full Name</label>
+                <input type="text" id="profile-name" class="form-input" value="Alex Johnson" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="profile-email" class="form-label">Email Address</label>
+                <input type="email" id="profile-email" class="form-input" value="alex.j@insightpanel.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="profile-title" class="form-label">Job Title</label>
+                <input type="text" id="profile-title" class="form-input" value="Lead Administrator">
+              </div>
+
+              <div class="form-group">
+                <label for="profile-org" class="form-label">Organization</label>
+                <input type="text" id="profile-org" class="form-input" value="Insight Corp" disabled>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="profile-bio" class="form-label">Biography</label>
+                <textarea id="profile-bio" class="form-input" rows="3" style="resize:vertical;" placeholder="Write a short summary about yourself..."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:24px;">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="check"></i>
+                Save Profile Changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Notification Toggle Switch Configuration Card -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Notification Preferences</h2>
+              <span class="card-subtitle-text">Configure communication channels and alerts</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column;">
+            <!-- Row 1 -->
+            <div class="toggle-setting-row">
+              <div class="toggle-setting-info">
+                <span class="toggle-setting-title">Email Alerts</span>
+                <p class="toggle-setting-description">Receive immediate notifications on new orders and critical failures.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked aria-label="Email Alerts Toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="toggle-setting-row">
+              <div class="toggle-setting-info">
+                <span class="toggle-setting-title">Push Notifications</span>
+                <p class="toggle-setting-description">Show desktop/browser push cards for alerts when working.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked aria-label="Push Notifications Toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="toggle-setting-row">
+              <div class="toggle-setting-info">
+                <span class="toggle-setting-title">Weekly Digest Reports</span>
+                <p class="toggle-setting-description">Generate a weekly marketing performance PDF and send to inbox.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" aria-label="Weekly Digest Reports Toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Theme Preferences Options Card -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Theme Customization</h2>
+              <span class="card-subtitle-text">Select visual layout interface theme preference</span>
+            </div>
+          </div>
+
+          <div class="theme-options-grid">
+            <!-- Light -->
+            <label class="theme-option-card">
+              <input type="radio" name="theme-preference" value="light" checked>
+              <div class="theme-option-content">
+                <i data-lucide="sun" class="theme-option-icon"></i>
+                <span class="theme-option-label">Light Mode</span>
+              </div>
+            </label>
+
+            <!-- Dark -->
+            <label class="theme-option-card">
+              <input type="radio" name="theme-preference" value="dark">
+              <div class="theme-option-content">
+                <i data-lucide="moon" class="theme-option-icon"></i>
+                <span class="theme-option-label">Dark Mode</span>
+              </div>
+            </label>
+
+            <!-- System -->
+            <label class="theme-option-card">
+              <input type="radio" name="theme-preference" value="system">
+              <div class="theme-option-content">
+                <i data-lucide="monitor" class="theme-option-icon"></i>
+                <span class="theme-option-label">System Sync</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- 4. Danger Zone Card -->
+        <section class="card danger-zone-card">
+          <div class="danger-zone-header">
+            <h2 class="card-title danger-zone-title">Danger Zone</h2>
+            <p class="danger-zone-desc">Deleting this organization account cannot be reverted. All metric databases will be permanently purged.</p>
+          </div>
+          
+          <div>
+            <button class="btn btn-danger" id="delete-account-btn">
+              <i data-lucide="trash-2"></i>
+              Delete Account
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Danger Confirmation Modal Overlay -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-alert-icon">
+          <i data-lucide="alert-triangle" style="width: 22px; height: 22px;"></i>
+        </div>
+        <div class="modal-title-desc">
+          <h3 class="modal-title">Delete Account Permanent Confirmation</h3>
+          <p class="modal-description">Are you absolutely sure you want to delete your InsightPanel account? You will lose access to all metric records immediately. This operation is permanent.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-delete-btn">Cancel Operation</button>
+        <button class="btn btn-danger" id="confirm-delete-btn">Confirm Purge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Controllers -->
+  <script src="js/main.js"></script>
+</body>
+</html>

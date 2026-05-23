@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowAI - Next-Generation AI Productivity</title>
+    <meta name="description" content="Accelerate your workflow with FlowAI. The all-in-one AI productivity workspace for modern teams.">
+    
+    <!-- Google Fonts: DM Sans (Body) & Syne (Headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- 1. Sticky Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="navbar__container container">
+            <a href="#" class="navbar__logo" aria-label="FlowAI Home">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                FlowAI
+            </a>
+            <nav class="navbar__menu" aria-label="Main Navigation">
+                <ul class="navbar__list">
+                    <li><a href="#features" class="navbar__link">Features</a></li>
+                    <li><a href="#how-it-works" class="navbar__link">How it Works</a></li>
+                    <li><a href="#pricing" class="navbar__link">Pricing</a></li>
+                    <li><a href="#faq" class="navbar__link">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="navbar__actions">
+                <a href="#" class="btn btn--ghost">Log in</a>
+                <a href="#" class="btn btn--primary">Get Started</a>
+            </div>
+            <button class="navbar__toggle" aria-expanded="false" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hamburger-icon"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- 2. Hero Section -->
+        <section class="hero">
+            <div class="hero__bg-grid"></div>
+            <div class="hero__container container">
+                <div class="hero__content reveal-up">
+                    <h1 class="hero__title">Supercharge your workflow with <span class="text-gradient">AI precision</span></h1>
+                    <p class="hero__subtitle">FlowAI is the intelligent workspace that automates repetitive tasks, generates insights, and accelerates your team's output. Built for modern, fast-moving teams.</p>
+                    <div class="hero__ctas">
+                        <a href="#pricing" class="btn btn--primary btn--large">Start your free trial</a>
+                        <a href="#demo" class="btn btn--ghost btn--large">Book a demo</a>
+                    </div>
+                </div>
+                <div class="hero__mockup reveal-up delay-1">
+                    <div class="mockup-window">
+                        <div class="mockup-header">
+                            <span class="dot dot--red"></span>
+                            <span class="dot dot--yellow"></span>
+                            <span class="dot dot--green"></span>
+                        </div>
+                        <div class="mockup-body">
+                            <!-- Abstract UI placeholder representing the app -->
+                            <div class="mockup-sidebar"></div>
+                            <div class="mockup-content">
+                                <div class="mockup-block mockup-block--large"></div>
+                                <div class="mockup-row">
+                                    <div class="mockup-block"></div>
+                                    <div class="mockup-block"></div>
+                                    <div class="mockup-block"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Social Proof -->
+        <section class="social-proof">
+            <div class="social-proof__container container">
+                <p class="social-proof__text">Trusted by 10,000+ forward-thinking teams</p>
+                <div class="social-proof__logos reveal-up">
+                    <!-- Dummy SVGs -->
+                    <svg viewBox="0 0 100 30" width="100" height="30" fill="currentColor" class="company-logo"><path d="M10,15 A5,5 0 1,1 20,15 A5,5 0 1,1 10,15 M30,10 L30,20 M40,10 L45,20 L50,10 M60,10 A5,5 0 1,0 60,20 M75,10 L75,20 L85,15 Z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <svg viewBox="0 0 100 30" width="100" height="30" fill="currentColor" class="company-logo"><path d="M10,20 L20,10 L30,20 M40,10 L40,20 M40,15 L50,15 M60,10 L70,10 M65,10 L65,20 M80,20 L90,10 M80,10 L90,20" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <svg viewBox="0 0 100 30" width="100" height="30" fill="currentColor" class="company-logo"><circle cx="20" cy="15" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M40,20 L50,10 L60,20 M75,10 A5,5 0 1,0 75,20" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <svg viewBox="0 0 100 30" width="100" height="30" fill="currentColor" class="company-logo"><rect x="10" y="10" width="10" height="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M35,10 L35,20 L45,20 M55,10 L65,10 M60,10 L60,20 M75,10 L85,20 M75,20 L85,10" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <svg viewBox="0 0 100 30" width="100" height="30" fill="currentColor" class="company-logo"><path d="M10,10 L20,20 M10,20 L20,10 M35,10 A5,5 0 1,1 45,10 L45,20 M60,15 A5,5 0 1,0 70,15 A5,5 0 1,0 60,15 M85,10 L85,20" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Features Grid -->
+        <section class="features" id="features">
+            <div class="features__container container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-header__title">Everything you need to ship faster</h2>
+                    <p class="section-header__subtitle">Powerful AI tools integrated directly into your workflow, eliminating friction and boosting productivity.</p>
+                </div>
+                <div class="features__grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card reveal-up">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <h3 class="feature-card__title">Lightning Fast Generation</h3>
+                        <p class="feature-card__desc">Generate production-ready assets and content in milliseconds, powered by our custom optimized LLMs.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card reveal-up delay-1">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3 class="feature-card__title">Enterprise-grade Security</h3>
+                        <p class="feature-card__desc">Your data never leaves your tenant. End-to-end encryption and zero-data retention policies come standard.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card reveal-up delay-2">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        </div>
+                        <h3 class="feature-card__title">Real-time Analytics</h3>
+                        <p class="feature-card__desc">Monitor usage and efficiency gains with our comprehensive dashboard and customizable reporting tools.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-card reveal-up">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 9 18.92 12 20.66 15 18.92 16.5 19.79"></polyline><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <h3 class="feature-card__title">Seamless Integrations</h3>
+                        <p class="feature-card__desc">Connects instantly with Slack, Notion, Jira, and GitHub to work where your team already works.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="feature-card reveal-up delay-1">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </div>
+                        <h3 class="feature-card__title">Contextual Awareness</h3>
+                        <p class="feature-card__desc">The AI understands your project context, adapting its outputs to match your specific style and guidelines.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="feature-card reveal-up delay-2">
+                        <div class="feature-card__icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3 class="feature-card__title">Multi-player Collaboration</h3>
+                        <p class="feature-card__desc">Co-create with your team and AI simultaneously. See changes in real-time with cursor tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. How it Works -->
+        <section class="steps" id="how-it-works">
+            <div class="steps__container container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-header__title">Automate in three steps</h2>
+                    <p class="section-header__subtitle">Getting started takes minutes, not days. No complex configuration required.</p>
+                </div>
+                <div class="steps__list">
+                    <div class="step-item reveal-up">
+                        <div class="step-item__number">1</div>
+                        <h3 class="step-item__title">Connect your data</h3>
+                        <p class="step-item__desc">Securely link your existing tools and knowledge bases with a single click.</p>
+                    </div>
+                    <div class="step-item reveal-up delay-1">
+                        <div class="step-item__number">2</div>
+                        <h3 class="step-item__title">Configure workflows</h3>
+                        <p class="step-item__desc">Define your repetitive tasks and let our AI map out the optimal automation paths.</p>
+                    </div>
+                    <div class="step-item reveal-up delay-2">
+                        <div class="step-item__number">3</div>
+                        <h3 class="step-item__title">Review & deploy</h3>
+                        <p class="step-item__desc">Approve the AI's suggestions and watch your productivity metrics soar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Pricing -->
+        <section class="pricing" id="pricing">
+            <div class="pricing__container container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-header__title">Simple, transparent pricing</h2>
+                    <p class="section-header__subtitle">Plans that scale with your team. No hidden fees.</p>
+                </div>
+                <div class="pricing__grid">
+                    <!-- Basic -->
+                    <div class="pricing-card reveal-up">
+                        <h3 class="pricing-card__title">Starter</h3>
+                        <div class="pricing-card__price">
+                            <span class="currency">$</span>0<span class="period">/mo</span>
+                        </div>
+                        <p class="pricing-card__desc">Perfect for individuals just getting started with AI.</p>
+                        <a href="#" class="btn btn--ghost btn--full">Get Started</a>
+                        <ul class="pricing-card__features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 3 projects</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 1,000 AI generations/mo</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Community support</li>
+                        </ul>
+                    </div>
+                    <!-- Pro -->
+                    <div class="pricing-card pricing-card--popular reveal-up delay-1">
+                        <div class="pricing-card__badge">Most Popular</div>
+                        <h3 class="pricing-card__title">Pro</h3>
+                        <div class="pricing-card__price">
+                            <span class="currency">$</span>29<span class="period">/mo</span>
+                        </div>
+                        <p class="pricing-card__desc">For professional teams shipping products fast.</p>
+                        <a href="#" class="btn btn--primary btn--full">Start 14-day trial</a>
+                        <ul class="pricing-card__features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited projects</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited AI generations</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom integrations</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority support</li>
+                        </ul>
+                    </div>
+                    <!-- Enterprise -->
+                    <div class="pricing-card reveal-up delay-2">
+                        <h3 class="pricing-card__title">Enterprise</h3>
+                        <div class="pricing-card__price">
+                            Custom
+                        </div>
+                        <p class="pricing-card__desc">For large scale organizations with advanced needs.</p>
+                        <a href="#" class="btn btn--ghost btn--full">Contact Sales</a>
+                        <ul class="pricing-card__features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Single Sign-On (SSO)</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Dedicated success manager</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom model fine-tuning</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> SOC2 & GDPR compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Testimonials -->
+        <section class="testimonials">
+            <div class="testimonials__container container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-header__title">Loved by builders</h2>
+                </div>
+                <div class="testimonials__grid">
+                    <div class="testimonial-card reveal-up">
+                        <p class="testimonial-card__quote">"FlowAI has completely transformed how our engineering team operates. Tasks that used to take days now take hours. It's like having a 10x developer on call 24/7."</p>
+                        <div class="testimonial-card__author">
+                            <div class="avatar bg-gradient-1"></div>
+                            <div class="author-info">
+                                <strong>Sarah Jenkins</strong>
+                                <span>CTO at TechNova</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal-up delay-1">
+                        <p class="testimonial-card__quote">"The context awareness is unreal. It doesn't just generate boilerplate; it writes code that exactly matches our internal design system and architectural patterns."</p>
+                        <div class="testimonial-card__author">
+                            <div class="avatar bg-gradient-2"></div>
+                            <div class="author-info">
+                                <strong>David Chen</strong>
+                                <span>Lead Designer at Vektor</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal-up delay-2">
+                        <p class="testimonial-card__quote">"We evaluated five different AI productivity tools. FlowAI was the only one that didn't compromise on security while delivering superior results. A no-brainer."</p>
+                        <div class="testimonial-card__author">
+                            <div class="avatar bg-gradient-3"></div>
+                            <div class="author-info">
+                                <strong>Elena Rodriguez</strong>
+                                <span>VP Product at ScaleUp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ -->
+        <section class="faq" id="faq">
+            <div class="faq__container container">
+                <div class="section-header reveal-up">
+                    <h2 class="section-header__title">Frequently asked questions</h2>
+                </div>
+                <div class="faq__list reveal-up delay-1">
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>How secure is my data?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                We employ AES-256 encryption at rest and TLS 1.3 in transit. Enterprise customers can opt for zero-data retention, meaning your inputs are never stored or used to train our base models.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>Can I integrate with my existing tools?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                Yes. FlowAI natively integrates with GitHub, GitLab, Jira, Notion, and Slack. We also offer a robust REST API for custom integrations.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>Do you offer a free trial?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                We offer a fully-featured 14-day free trial on the Pro plan. No credit card is required to sign up.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>What languages does FlowAI support?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                FlowAI supports over 40 programming languages including JavaScript, Python, Go, Rust, Java, and C++, as well as natural languages for documentation.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>How does team billing work?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                Billing is calculated per seat on a monthly or annual basis. You can add or remove seats at any time, and billing will be prorated automatically.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-item__header" aria-expanded="false">
+                            <span>Can I cancel anytime?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-item__content">
+                            <div class="faq-item__inner">
+                                Yes, you can cancel your subscription at any time from your billing dashboard. You will retain access until the end of your current billing period.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CTA Banner -->
+        <section class="cta-banner">
+            <div class="cta-banner__container container reveal-up">
+                <div class="cta-banner__content">
+                    <h2 class="cta-banner__title">Ready to accelerate your team?</h2>
+                    <p class="cta-banner__subtitle">Join thousands of companies building faster with FlowAI.</p>
+                    <form class="cta-banner__form" aria-label="Signup Form">
+                        <input type="email" placeholder="Enter your email address" required aria-label="Email Address">
+                        <button type="submit" class="btn btn--primary">Get Started</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__columns">
+                <div class="footer__col">
+                    <a href="#" class="footer__logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        FlowAI
+                    </a>
+                    <p class="footer__desc">The all-in-one AI productivity workspace for modern, fast-moving teams.</p>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Product</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Resources</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__heading">Company</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 FlowAI Inc. All rights reserved.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a>
+                    <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

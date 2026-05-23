@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>NovaShop — Premium Minimal Luxury E-Commerce</title>
+  <meta name="description" content="Discover NovaShop, a curation of fine luxury fashion and lifestyle pieces. Enjoy our minimal, editorial styling, smooth JS cart transitions, and local storage integration.">
+  <meta name="keywords" content="luxury fashion, minimal clothing, e-commerce template, creative market template, aesthetic shop">
+  
+  <!-- Style Link -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Dismissible Scrolling Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-ticker">
+      <div class="announcement-track">
+        <span class="announcement-text">Free shipping on orders over $75</span>
+        <span class="announcement-text">Join the club for 15% off your first order</span>
+        <span class="announcement-text">Curated luxury for modern living</span>
+        <!-- Duplicate for loop seamlessness -->
+        <span class="announcement-text">Free shipping on orders over $75</span>
+        <span class="announcement-text">Join the club for 15% off your first order</span>
+        <span class="announcement-text">Curated luxury for modern living</span>
+      </div>
+    </div>
+    <button class="announcement-close" id="announcementClose" aria-label="Dismiss Announcement">&times;</button>
+  </div>
+
+  <!-- 2. Sticky Navbar -->
+  <div class="header-wrapper">
+    <header class="header-container">
+      
+      <!-- Hamburger Icon (Mobile) -->
+      <button class="hamburger" id="mobileToggle" aria-label="Toggle Mobile Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Category Links (Desktop) -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#productsSection" class="nav-link" data-filter="Women">Women</a>
+        <a href="#productsSection" class="nav-link" data-filter="Men">Men</a>
+        <a href="#productsSection" class="nav-link" data-filter="Accessories">Accessories</a>
+        <a href="#productsSection" class="nav-link" data-filter="all">Shop All</a>
+      </nav>
+
+      <!-- Brand Logo (Single H1) -->
+      <h1 class="nav-logo" id="mainLogo">
+        <a href="#">NOVASHOP<span>.</span></a>
+      </h1>
+
+      <!-- Icons Actions -->
+      <div class="nav-actions">
+        <!-- Search Toggle -->
+        <button class="nav-action-btn" id="searchToggle" aria-label="Search Catalog" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="nav-action-btn" id="wishlistToggle" aria-label="View Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+
+        <!-- Cart Sidebar Toggle with count badge -->
+        <button class="nav-action-btn" id="cartToggle" aria-label="View Cart" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="cart-count-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Overlay Bar Drawer -->
+    <div class="search-overlay-bar" id="searchOverlayBar">
+      <div class="search-input-wrapper">
+        <input type="text" id="searchInput" placeholder="Search our collection..." aria-label="Search query">
+        <button class="search-close-btn" id="searchClose" aria-label="Close search">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel sliding down -->
+  <div class="mobile-nav-panel" id="mobileNavPanel" aria-hidden="true">
+    <nav class="mobile-nav-links">
+      <a href="#productsSection" class="mobile-nav-link" data-filter="Women">Women</a>
+      <a href="#productsSection" class="mobile-nav-link" data-filter="Men">Men</a>
+      <a href="#productsSection" class="mobile-nav-link" data-filter="Accessories">Accessories</a>
+      <a href="#productsSection" class="mobile-nav-link" data-filter="all">Shop All</a>
+    </nav>
+  </div>
+
+  <!-- 3. Hero Section -->
+  <section class="hero-section">
+    <div class="hero-parallax-bg"></div>
+    <div class="hero-decor-circle"></div>
+    
+    <div class="hero-content">
+      <span class="hero-subtitle">Summer Collection</span>
+      <h2 class="hero-title">Refined <span>luxury</span><br>for everyday form</h2>
+      <p class="hero-description">
+        NovaShop brings you minimalist apparel tailored to perfection. Crafted with premium natural fibers and designed for timeless silhouettes that survive seasons.
+      </p>
+      <a href="#productsSection" class="btn-primary">Explore Curation</a>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Showcase Card -->
+      <div class="hero-showcase-card">
+        <span class="hero-card-tag">Featured New Arrival</span>
+        <h3 class="hero-card-title">Aurelia<br>Silk Dress</h3>
+        <div class="hero-card-meta">
+          <span class="hero-card-price">$290</span>
+          <a href="#" class="hero-card-link action-btn-quickview" data-id="1">Quick View</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- 4. Category Strip -->
+  <section class="category-strip-section">
+    <div class="category-strip-grid">
+      <!-- Category 1 -->
+      <a href="#productsSection" class="category-card" data-category-tag="Women" aria-label="Shop Women Collection">
+        <div class="category-card-bg"></div>
+        <div class="category-card-content">
+          <h3 class="category-card-title">Women</h3>
+          <span class="category-card-subtitle">
+            Explore Collection
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </div>
+      </a>
+      <!-- Category 2 -->
+      <a href="#productsSection" class="category-card" data-category-tag="Men" aria-label="Shop Men Collection">
+        <div class="category-card-bg"></div>
+        <div class="category-card-content">
+          <h3 class="category-card-title">Men</h3>
+          <span class="category-card-subtitle">
+            Explore Collection
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </div>
+      </a>
+      <!-- Category 3 -->
+      <a href="#productsSection" class="category-card" data-category-tag="Accessories" aria-label="Shop Accessories Collection">
+        <div class="category-card-bg"></div>
+        <div class="category-card-content">
+          <h3 class="category-card-title">Accessories</h3>
+          <span class="category-card-subtitle">
+            Explore Collection
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </div>
+      </a>
+      <!-- Category 4 -->
+      <a href="#productsSection" class="category-card" data-category-tag="new" aria-label="Shop New Arrivals Collection">
+        <div class="category-card-bg"></div>
+        <div class="category-card-content">
+          <h3 class="category-card-title">New Arrivals</h3>
+          <span class="category-card-subtitle">
+            Explore Collection
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Category Filter & Featured Products Grid -->
+  <section class="products-section" id="productsSection">
+    <div class="section-header">
+      <span class="section-subtitle">Curated Wardrobe</span>
+      <h2 class="section-title">Shop Our Essentials</h2>
+    </div>
+
+    <!-- 6. Category Filter Bar -->
+    <div class="filter-bar" aria-label="Filter products">
+      <button class="filter-btn active" data-filter="all">All Collection</button>
+      <button class="filter-btn" data-filter="new">New Arrivals</button>
+      <button class="filter-btn" data-filter="sale">Seasonal Sale</button>
+      <button class="filter-btn" data-filter="bestseller">Best Sellers</button>
+    </div>
+
+    <!-- Dynamic Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Dynamically populated via shop.js -->
+    </div>
+  </section>
+
+  <!-- 10. Promotional Banner with Countdown Timer -->
+  <section class="promo-banner">
+    <div class="promo-banner-decor">SEASON SALE</div>
+    <div class="promo-container">
+      <span class="promo-subtitle">Limited Time Curation</span>
+      <h2 class="promo-title">Take 25% Off Our Classic Outerwear & Knits</h2>
+      <p class="promo-description">
+        No coupon code required. Discount automatically applied at checkout. Offer ends in:
+      </p>
+
+      <!-- Countdown Timer -->
+      <div class="countdown-timer">
+        <div class="countdown-segment">
+          <span class="countdown-amount" id="timerDays">00</span>
+          <span class="countdown-unit">Days</span>
+        </div>
+        <span class="countdown-divider">:</span>
+        <div class="countdown-segment">
+          <span class="countdown-amount" id="timerHours">00</span>
+          <span class="countdown-unit">Hours</span>
+        </div>
+        <span class="countdown-divider">:</span>
+        <div class="countdown-segment">
+          <span class="countdown-amount" id="timerMins">00</span>
+          <span class="countdown-unit">Mins</span>
+        </div>
+        <span class="countdown-divider">:</span>
+        <div class="countdown-segment">
+          <span class="countdown-amount" id="timerSecs">00</span>
+          <span class="countdown-unit">Secs</span>
+        </div>
+      </div>
+
+      <a href="#productsSection" class="btn-primary">Shop The Sale</a>
+    </div>
+  </section>
+
+  <!-- 11. Newsletter Capture -->
+  <section class="newsletter-section">
+    <div class="newsletter-container">
+      <h2 class="newsletter-title">Subscribe to the Journal</h2>
+      <p class="newsletter-description">
+        Sign up to receive early access to new collection releases, styling advice, and get 15% off your first purchase.
+      </p>
+      
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <div class="newsletter-input-group">
+          <input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Email address required" required>
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </div>
+        <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12. Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Brand column -->
+      <div class="footer-col-brand">
+        <div class="footer-logo">NOVASHOP<span>.</span></div>
+        <p class="footer-tagline">
+          Elevated essentials. Designed with meticulous attention to detail and crafted in slow, sustainable batches.
+        </p>
+        <!-- Social media -->
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links column 1 -->
+      <div>
+        <h4 class="footer-col-title">Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#productsSection" class="footer-link">New Arrivals</a></li>
+          <li><a href="#productsSection" class="footer-link">Best Sellers</a></li>
+          <li><a href="#productsSection" class="footer-link">Winter Knits</a></li>
+          <li><a href="#productsSection" class="footer-link">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Links column 2 -->
+      <div>
+        <h4 class="footer-col-title">Information</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Our Story</a></li>
+          <li><a href="#" class="footer-link">Sustainability</a></li>
+          <li><a href="#" class="footer-link">Shipping & Returns</a></li>
+          <li><a href="#" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Links column 3 -->
+      <div>
+        <h4 class="footer-col-title">Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Size Guide</a></li>
+          <li><a href="#" class="footer-link">FAQ</a></li>
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom border & payments -->
+    <div class="footer-bottom">
+      <div class="footer-border">
+        <span class="footer-copy">&copy; 2026 NovaShop. Creative Market Template. All Rights Reserved.</span>
+        
+        <!-- Payments Represented as CSS Card Shapes -->
+        <div class="payment-icons">
+          <div class="payment-card">Visa</div>
+          <div class="payment-card">MC</div>
+          <div class="payment-card">Amex</div>
+          <div class="payment-card">Pay</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. Cart Slide-In Sidebar Overlay -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title" id="cartDrawerTitle">Your Bag</h3>
+      <button class="cart-drawer-close" id="cartClose" aria-label="Close cart sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Dynamic Cart Items -->
+    <div class="cart-items-container" id="cartItemsContainer">
+      <!-- Injected via shop.js -->
+    </div>
+
+    <!-- Cart Footer summary -->
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span class="cart-summary-label">Subtotal</span>
+        <span class="cart-summary-value" id="cartSubtotalValue">$0</span>
+      </div>
+      <button class="cart-checkout-btn" id="checkoutBtn">Proceed To Checkout</button>
+    </div>
+  </div>
+
+  <!-- 7. Quick View Modal Overlay -->
+  <div class="modal-overlay" id="quickviewModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-container">
+      <button class="modal-close" id="modalClose" aria-label="Close quick view modal">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      
+      <div class="modal-left">
+        <!-- Image placeholder gradient injected here -->
+      </div>
+      
+      <div class="modal-right">
+        <!-- Details injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop JavaScript Logic -->
+  <script src="js/shop.js"></script>
+</body>
+</html>
